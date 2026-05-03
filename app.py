@@ -443,9 +443,36 @@ button[data-testid="baseButton-secondary"]:hover,
     margin: 0 0 16px !important;
 }
 .footer ul { list-style: none; padding: 0; margin: 0; }
-.footer li { font-size: 14px; color: var(--on-dark-soft); margin-bottom: 10px; }
-.footer a { color: var(--on-dark-soft); text-decoration: none; transition: color 150ms ease; }
-.footer a:hover { color: var(--on-dark); }
+.footer li {
+    font-size: 14px;
+    color: var(--on-dark-soft);
+    margin-bottom: 10px;
+    line-height: 1.5;
+}
+.footer a {
+    color: var(--on-dark-soft);
+    text-decoration: none;
+    transition: color 150ms ease, border-color 150ms ease;
+    border-bottom: 1px solid transparent;
+    padding-bottom: 1px;
+}
+.footer a:hover {
+    color: var(--primary);
+    border-bottom-color: var(--primary);
+}
+.footer a:visited { color: var(--on-dark-soft); }
+.footer a:visited:hover { color: var(--primary); }
+
+.footer .ext::after {
+    content: " ↗";
+    font-size: 11px;
+    color: var(--muted-soft);
+    margin-left: 2px;
+    opacity: 0.6;
+}
+.footer a:hover .ext::after,
+.footer a.ext:hover::after { color: var(--primary); opacity: 1; }
+
 .footer .brand-block .spike {
     background: var(--on-dark);
     width: 22px; height: 22px;
@@ -461,6 +488,13 @@ button[data-testid="baseButton-secondary"]:hover,
     color: var(--on-dark-soft);
     margin-top: 16px;
     max-width: 280px;
+}
+
+@media (max-width: 900px) {
+    .footer { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 600px) {
+    .footer { grid-template-columns: 1fr; }
 }
 
 /* ---------- Inline elements ---------- */
@@ -683,30 +717,59 @@ if not st.session_state.run_state:
     st.markdown('</div>', unsafe_allow_html=True)
     st.markdown('<div style="height:32px;"></div>', unsafe_allow_html=True)
 
-    # Footer
-    st.markdown("""
+    # ============================================================
+    # FOOTER (idle state)
+    # ============================================================
+    import datetime
+    current_year = datetime.datetime.now().year
+
+    footer_idle_html = """
     <div class="footer">
         <div class="brand-block">
             <div style="display:flex; align-items:center; gap:10px;">
                 <span class="spike"></span>
                 <span class="wordmark">MCOPS</span>
             </div>
-            <p>An open-source Monte Carlo derivative pricer. Built with NumPy, Plotly, and Streamlit.</p>
+            <p>An open-source Monte Carlo derivative pricer. Built with NumPy, Plotly, and Streamlit. Set in Fraunces and Inter.</p>
         </div>
         <div>
             <h4>Method</h4>
-            <ul><li>Geometric Brownian motion</li><li>Antithetic variates</li><li>Convergence diagnostics</li></ul>
+            <ul>
+                <li><a class="ext" href="https://en.wikipedia.org/wiki/Geometric_Brownian_motion" target="_blank" rel="noopener">Geometric Brownian motion</a></li>
+                <li><a class="ext" href="https://en.wikipedia.org/wiki/Antithetic_variates" target="_blank" rel="noopener">Antithetic variates</a></li>
+                <li><a class="ext" href="https://en.wikipedia.org/wiki/Monte_Carlo_method" target="_blank" rel="noopener">Convergence diagnostics</a></li>
+                <li><a class="ext" href="https://en.wikipedia.org/wiki/Black%E2%80%93Scholes_model" target="_blank" rel="noopener">Black-Scholes validation</a></li>
+            </ul>
         </div>
         <div>
             <h4>Instruments</h4>
-            <ul><li>European calls &amp; puts</li><li>Asian options</li><li>Barrier options</li></ul>
+            <ul>
+                <li><a class="ext" href="https://en.wikipedia.org/wiki/Option_style" target="_blank" rel="noopener">European calls and puts</a></li>
+                <li><a class="ext" href="https://en.wikipedia.org/wiki/Asian_option" target="_blank" rel="noopener">Asian options</a></li>
+                <li><a class="ext" href="https://en.wikipedia.org/wiki/Barrier_option" target="_blank" rel="noopener">Barrier options</a></li>
+                <li><a class="ext" href="https://en.wikipedia.org/wiki/Exotic_option" target="_blank" rel="noopener">Path-dependent payoffs</a></li>
+            </ul>
         </div>
         <div>
             <h4>Resources</h4>
-            <ul><li>Source code</li><li>Black–Scholes reference</li><li>Documentation</li></ul>
+            <ul>
+                <li><a class="ext" href="https://github.com/sameerkashayap/Monte-Carlo-Option-Pricing-Simulator" target="_blank" rel="noopener">Source code</a></li>
+                <li><a class="ext" href="https://github.com/sameerkashayap/Monte-Carlo-Option-Pricing-Simulator#readme" target="_blank" rel="noopener">Documentation</a></li>
+                <li><a class="ext" href="https://en.wikipedia.org/wiki/Monte_Carlo_methods_for_option_pricing" target="_blank" rel="noopener">Mathematical reference</a></li>
+                <li><a class="ext" href="https://opensource.org/license/mit" target="_blank" rel="noopener">License - MIT</a></li>
+            </ul>
         </div>
     </div>
-    """, unsafe_allow_html=True)
+    """
+
+    st.markdown(footer_idle_html, unsafe_allow_html=True)
+
+    st.markdown(
+        f'<div style="text-align:center; padding:24px 0 8px; color:var(--muted-soft); font-size:12px;">'
+        f'© {current_year} MCOPS · An open-source Monte Carlo derivative pricer'
+        f'</div>',
+        unsafe_allow_html=True
+    )
     st.stop()
 
 
@@ -1048,31 +1111,34 @@ st.markdown(f"""
         </div>
         <p>An open-source Monte Carlo derivative pricer. Built with NumPy, Plotly, and Streamlit. Set in Fraunces &amp; Inter.</p>
     </div>
+
     <div>
         <h4>Method</h4>
         <ul>
-            <li><a href="https://en.wikipedia.org/wiki/Geometric_Brownian_motion" target="_blank">Geometric Brownian motion</a></li>
-            <li><a href="https://en.wikipedia.org/wiki/Antithetic_variates" target="_blank">Antithetic variates</a></li>
-            <li><a href="https://en.wikipedia.org/wiki/Monte_Carlo_method" target="_blank">Convergence diagnostics</a></li>
-            <li><a href="https://en.wikipedia.org/wiki/Black%E2%80%93Scholes_model" target="_blank">Black–Scholes validation</a></li>
+            <li><a class="ext" href="https://en.wikipedia.org/wiki/Geometric_Brownian_motion" target="_blank" rel="noopener">Geometric Brownian motion</a></li>
+            <li><a class="ext" href="https://en.wikipedia.org/wiki/Antithetic_variates" target="_blank" rel="noopener">Antithetic variates</a></li>
+            <li><a class="ext" href="https://en.wikipedia.org/wiki/Monte_Carlo_method#Errors_and_convergence" target="_blank" rel="noopener">Convergence diagnostics</a></li>
+            <li><a class="ext" href="https://en.wikipedia.org/wiki/Black%E2%80%93Scholes_model" target="_blank" rel="noopener">Black–Scholes validation</a></li>
         </ul>
     </div>
+
     <div>
         <h4>Instruments</h4>
         <ul>
-            <li><a href="https://en.wikipedia.org/wiki/European_option" target="_blank">European calls &amp; puts</a></li>
-            <li><a href="https://en.wikipedia.org/wiki/Asian_option" target="_blank">Asian options</a></li>
-            <li><a href="https://en.wikipedia.org/wiki/Barrier_option" target="_blank">Barrier options</a></li>
-            <li><a href="https://en.wikipedia.org/wiki/Path-dependent_option" target="_blank">Path-dependent payoffs</a></li>
+            <li><a class="ext" href="https://en.wikipedia.org/wiki/Option_style#American_and_European_options" target="_blank" rel="noopener">European calls &amp; puts</a></li>
+            <li><a class="ext" href="https://en.wikipedia.org/wiki/Asian_option" target="_blank" rel="noopener">Asian options</a></li>
+            <li><a class="ext" href="https://en.wikipedia.org/wiki/Barrier_option" target="_blank" rel="noopener">Barrier options</a></li>
+            <li><a class="ext" href="https://en.wikipedia.org/wiki/Exotic_option" target="_blank" rel="noopener">Path-dependent payoffs</a></li>
         </ul>
     </div>
+
     <div>
         <h4>Resources</h4>
         <ul>
-            <li><a href="https://github.com" target="_blank">Source code</a></li>
-            <li><a href="https://docs.streamlit.io/" target="_blank">Documentation</a></li>
-            <li><a href="https://en.wikipedia.org/wiki/Mathematical_finance" target="_blank">Mathematical reference</a></li>
-            <li><a href="https://opensource.org/licenses/MIT" target="_blank">License — MIT</a></li>
+            <li><a class="ext" href="https://github.com/sameerkashayap/Monte-Carlo-Option-Pricing-Simulator" target="_blank" rel="noopener">Source code</a></li>
+            <li><a class="ext" href="https://github.com/sameerkashayap/Monte-Carlo-Option-Pricing-Simulator#readme" target="_blank" rel="noopener">Documentation</a></li>
+            <li><a class="ext" href="https://en.wikipedia.org/wiki/Monte_Carlo_methods_for_option_pricing" target="_blank" rel="noopener">Mathematical reference</a></li>
+            <li><a class="ext" href="https://opensource.org/license/mit" target="_blank" rel="noopener">License — MIT</a></li>
         </ul>
     </div>
 </div>
