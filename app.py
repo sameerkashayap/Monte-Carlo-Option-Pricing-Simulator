@@ -58,6 +58,43 @@ st.markdown("""
     --accent-amber: #e8a55a;
 }
 
+/* ---------- Top navigation links ---------- */
+.nav-links-wrap {
+    display: flex;
+    gap: 32px;
+    padding-top: 18px;
+    justify-content: center;
+    align-items: center;
+}
+.nav-link {
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--body);
+    text-decoration: none;
+    padding: 6px 2px;
+    border-bottom: 1px solid transparent;
+    transition: color 150ms ease, border-color 150ms ease;
+    cursor: pointer;
+}
+.nav-link:hover {
+    color: var(--primary);
+    border-bottom-color: var(--primary);
+}
+.nav-link:visited { color: var(--body); }
+.nav-link:visited:hover { color: var(--primary); }
+
+.nav-link-ext::after {
+    content: " ↗";
+    font-size: 11px;
+    opacity: 0.55;
+    margin-left: 1px;
+}
+.nav-link-ext:hover::after { opacity: 1; }
+
+/* Smooth scroll for anchor jumps */
+html { scroll-behavior: smooth; }
+
 /* ---------- Global canvas ---------- */
 html, body, [data-testid="stAppViewContainer"], .main, .block-container {
     background: var(--canvas) !important;
@@ -549,12 +586,12 @@ with nav_left:
 
 with nav_mid:
     st.markdown("""
-    <div style="display:flex; gap:28px; padding-top:18px; justify-content:center;
-                font-size:14px; font-weight:500; color:var(--body);">
-        <a href="#method" style="color:var(--body); text-decoration:none;">Method</a>
-        <a href="#valuation" style="color:var(--body); text-decoration:none;">Valuation</a>
-        <a href="#distribution" style="color:var(--body); text-decoration:none;">Distribution</a>
-        <a href="https://github.com" target="_blank" style="color:var(--body); text-decoration:none;">Source</a>
+    <div class="nav-links-wrap">
+        <a href="#method" class="nav-link">Method</a>
+        <a href="#valuation" class="nav-link">Valuation</a>
+        <a href="#distribution" class="nav-link">Distribution</a>
+        <a href="https://github.com/sameerkashayap/Monte-Carlo-Option-Pricing-Simulator"
+           target="_blank" rel="noopener" class="nav-link nav-link-ext">Source</a>
     </div>
     """, unsafe_allow_html=True)
 
@@ -666,7 +703,7 @@ with st.sidebar:
 # ============================================================
 if not st.session_state.run_state:
     st.markdown('<hr class="rule" style="margin-top:0;">', unsafe_allow_html=True)
-    st.markdown('<div id="method" class="eyebrow">The method, in three movements</div>', unsafe_allow_html=True)
+    st.markdown('<div id="method" class="eyebrow" style="scroll-margin-top: 80px;">The method, in three movements</div>', unsafe_allow_html=True)
     st.markdown('<h2 class="section-head">Closed-form pricing breaks where reality begins. Monte Carlo persists.</h2>', unsafe_allow_html=True)
 
     c1, c2, c3 = st.columns(3, gap="medium")
@@ -932,7 +969,7 @@ else:
 
 # Valuation section
 st.markdown('<div style="height:64px;"></div>', unsafe_allow_html=True)
-st.markdown('<div id="valuation" class="eyebrow">Valuation</div>', unsafe_allow_html=True)
+st.markdown('<div id="valuation" class="eyebrow" style="scroll-margin-top: 80px;">Valuation</div>', unsafe_allow_html=True)
 st.markdown(f'<h2 class="section-head">A single number, distilled from {n_sims:,} simulated futures.</h2>', unsafe_allow_html=True)
 
 m1, m2, m3, m4 = st.columns(4, gap="small")
@@ -1010,7 +1047,7 @@ st.markdown('<div style="height:64px;"></div>', unsafe_allow_html=True)
 col_left, col_right = st.columns([1, 1], gap="medium")
 
 with col_left:
-    st.markdown('<div id="distribution" class="eyebrow">Distribution at maturity</div>', unsafe_allow_html=True)
+    st.markdown('<div id="distribution" class="eyebrow" style="scroll-margin-top: 80px;">Distribution at maturity</div>', unsafe_allow_html=True)
     st.markdown('<h3 style="font-family:Fraunces,serif; font-size:28px; letter-spacing:-0.3px; margin:0 0 24px;">Where the futures land — <em style="font-style:italic;">S(T)</em>.</h3>', unsafe_allow_html=True)
 
     terminal = paths[:, -1]
